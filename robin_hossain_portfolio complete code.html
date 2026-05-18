@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robin Hossain | CA Professional Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #c8a96e;
+    --gold-light: rgba(200,169,110,0.15);
+    --gold-border: rgba(200,169,110,0.25);
+    --bg-dark: #0a0f1e;
+    --bg-card: #0e1525;
+    --bg-card2: #141929;
+    --text-primary: #f0f2f8;
+    --text-secondary: #9ea3b5;
+    --text-muted: #7a7f96;
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(200,169,110,0.3);
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-border); border-radius: 3px; }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,15,30,0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.4px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--bg-dark);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 22px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.88; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    width: 22px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 60px;
+    align-items: center;
+    padding: 90px 60px 70px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  .hero-badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero-badge span {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    line-height: 1.05;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero-designation {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 22px;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hero-designation .sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold-border);
+    display: inline-block;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 36px;
+    max-width: 520px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg-dark);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 28px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 28px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gold-border);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+
+  /* ─── PROFILE CARD ─── */
+  .profile-card {
+    background: var(--bg-card);
+    border: 1px solid var(--gold-border);
+    border-radius: 18px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(200,169,110,0.05);
+    pointer-events: none;
+  }
+
+  .profile-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(200,169,110,0.03);
+    pointer-events: none;
+  }
+
+  .avatar-circle {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #a0804a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--bg-dark);
+    font-weight: 700;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-role {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.6px;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 20px;
+  }
+
+  .card-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-stat:last-of-type { border-bottom: none; }
+
+  .card-stat-label { font-size: 12px; color: var(--text-muted); }
+  .card-stat-value { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+
+  .icab-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-top: 20px;
+  }
+
+  .icab-badge span {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px 70px;
+  }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .stat-item {
+    background: var(--bg-card);
+    padding: 28px 24px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .stat-item:hover { background: var(--bg-card2); }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+
+  .section { padding: 70px 0; }
+
+  .section-tag {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+
+  .section-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    max-width: 560px;
+  }
+
+  /* ─── ACHIEVEMENTS ─── */
+  .achieve-bg { background: var(--bg-card); }
+
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .achieve-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .achieve-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+  }
+
+  .achieve-icon {
+    font-size: 26px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .achieve-amt {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+
+  .achieve-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ─── EXPERTISE ─── */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+  }
+
+  .exp-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-item:nth-last-child(-n+2) { border-bottom: none; }
+
+  .exp-num {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+    min-width: 22px;
+    padding-top: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .exp-title {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 10px;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .tag:hover {
+    color: var(--gold);
+    border-color: var(--gold-border);
+  }
+
+  /* ─── SERVICES ─── */
+  .services-bg { background: var(--bg-card); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+  }
+
+  .svc-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .svc-title {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .svc-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ─── PORTFOLIO SECTORS ─── */
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .sector-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .sector-pill:hover { border-color: var(--border-hover); }
+
+  .sector-icon { font-size: 18px; }
+
+  .sector-name {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  /* ─── EXPERIENCE TIMELINE ─── */
+  .timeline { display: flex; flex-direction: column; }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 30px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .tl-item:last-child { border-bottom: none; }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: 148px;
+    top: 40px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--bg-dark);
+    z-index: 1;
+  }
+
+  .tl-left { padding-top: 2px; }
+
+  .tl-year {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+
+  .tl-type {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+  }
+
+  .tl-company {
+    font-size: 16px;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .tl-role {
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .tl-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .tl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  /* ─── CERTIFICATES ─── */
+  .certs-bg { background: var(--bg-card); }
+
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .cert-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    transition: border-color 0.25s;
+  }
+
+  .cert-card:hover { border-color: var(--border-hover); }
+
+  .cert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .cert-badge span {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .cert-title {
+    font-size: 15px;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .cert-org {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .cert-year { font-size: 11px; color: var(--text-muted); }
+
+  /* ─── TOOLS ─── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+
+  .tool-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 12px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .tool-item:hover { border-color: var(--border-hover); }
+
+  .tool-icon { font-size: 22px; margin-bottom: 8px; }
+
+  .tool-name {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.2px;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--bg-card2) 0%, var(--bg-card) 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(200,169,110,0.04);
+  }
+
+  .cta-section::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(200,169,110,0.03);
+  }
+
+  .cta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .cta-tag span { font-size: 11px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-contacts {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .contact-btn.primary {
+    background: var(--gold);
+    color: var(--bg-dark);
+  }
+
+  .contact-btn.primary:hover { opacity: 0.88; }
+
+  .contact-btn.secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold-border);
+  }
+
+  .contact-btn.secondary:hover {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 30px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .scroll-top {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--gold);
+    transition: background 0.2s;
+  }
+
+  .scroll-top:hover { background: rgba(200,169,110,0.25); }
+
+  /* ─── DIVIDER ─── */
+  .divider { height: 1px; background: var(--border); margin: 0 60px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    nav { padding: 18px 30px; }
+    .nav-links { gap: 20px; }
+    .hero { padding: 60px 30px 50px; gap: 36px; }
+    .stats-section { padding: 0 30px 50px; }
+    .container { padding: 0 30px; }
+    .cta-section { padding: 60px 30px; }
+    footer { padding: 24px 30px; }
+    .divider { margin: 0 30px; }
+    .achievements-grid { grid-template-columns: repeat(2, 1fr); }
+    .tools-grid { grid-template-columns: repeat(3, 1fr); }
+    .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 30px 20px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .hero { grid-template-columns: 1fr; padding: 40px 24px 36px; gap: 40px; }
+    .hero h1 { font-size: 40px; }
+    .stats-section { padding: 0 24px 40px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .container { padding: 0 24px; }
+    .section { padding: 48px 0; }
+    .section-title { font-size: 26px; }
+    .achievements-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .exp-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .exp-item:last-child { border-bottom: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+    .tl-item { grid-template-columns: 1fr; gap: 8px; }
+    .tl-item::before { display: none; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: repeat(3, 1fr); }
+    .cta-section { padding: 48px 24px; }
+    .cta-title { font-size: 28px; }
+    footer { padding: 20px 24px; flex-direction: column; align-items: flex-start; }
+    .divider { margin: 0 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .achievements-grid { grid-template-columns: 1fr; }
+    .sectors-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar { grid-template-columns: 1fr; }
+    .cta-contacts { flex-direction: column; align-items: center; }
+  }
+
+  /* ─── FADE IN ANIMATION ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav id="top">
+  <a href="#top" class="logo">Robin Hossain</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+  </ul>
+  <a href="mailto:hossainrobin.ca@gmail.com" class="nav-cta">Hire Me</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#achievements" onclick="toggleMenu()">Achievements</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#experience" onclick="toggleMenu()">Experience</a>
+  <a href="#certificates" onclick="toggleMenu()">Certificates</a>
+  <a href="mailto:hossainrobin.ca@gmail.com" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="about">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="dot"></div>
+        <span>Open to Engagements</span>
+      </div>
+      <h1>Robin<br><span>Hossain</span></h1>
+      <div class="hero-designation">
+        <span>CA – Professional Level (ICAB)</span>
+        <span class="sep"></span>
+        <span>BBA</span>
+        <span class="sep"></span>
+        <span>Senior Finance Associate</span>
+      </div>
+      <p class="hero-desc">
+        Part-Qualified Chartered Accountant with 3+ years delivering high-impact finance, audit, IFRS reporting, taxation, VAT advisory, and strategic financial management across Bangladesh's corporate landscape. Pursuing FCA with a vision for finance leadership and governance excellence.
+      </p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">View My Services</a>
+        <a href="mailto:hossainrobin.ca@gmail.com" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="profile-card">
+        <div class="avatar-circle">RH</div>
+        <div class="card-name">Robin Hossain</div>
+        <div class="card-role">CA-CC &nbsp;·&nbsp; CA-PL &nbsp;·&nbsp; Future FCA</div>
+        <div class="card-divider"></div>
+        <div class="card-stat">
+          <span class="card-stat-label">Current Firm</span>
+          <span class="card-stat-value">S.R. Bose & Co., CA</span>
+        </div>
+        <div class="card-stat">
+          <span class="card-stat-label">Experience</span>
+          <span class="card-stat-value">3+ Years</span>
+        </div>
+        <div class="card-stat">
+          <span class="card-stat-label">Total Engagements</span>
+          <span class="card-stat-value">50+ Completed</span>
+        </div>
+        <div class="card-stat">
+          <span class="card-stat-label">Portfolio Covered</span>
+          <span class="card-stat-value">BDT 63B+ Assets</span>
+        </div>
+        <div class="card-stat">
+          <span class="card-stat-label">Annual Turnover Audited</span>
+          <span class="card-stat-value">BDT 58B+</span>
+        </div>
+        <div class="icab-badge">
+          <span>✦ &nbsp;ICAB Chartered Accountant in Training</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS BAR ─── -->
+<div class="stats-section">
+  <div class="stats-bar fade-in">
+    <div class="stat-item">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Engagements</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">BDT 63B</div>
+      <div class="stat-label">Assets Covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">12,000+</div>
+      <div class="stat-label">Assets Verified</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Verification Accuracy</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ACHIEVEMENTS ─── -->
+<section id="achievements" class="achieve-bg">
+  <div class="container section">
+    <div class="section-tag fade-in">Notable Achievements</div>
+    <div class="section-title fade-in">Impact by the Numbers</div>
+    <p class="section-sub fade-in">Key financial outcomes delivered across real client engagements in Bangladesh</p>
+    <div class="achievements-grid">
+      <div class="achieve-card fade-in">
+        <span class="achieve-icon">🛡️</span>
+        <div class="achieve-amt">BDT 12M</div>
+        <p class="achieve-label">Financial misstatement prevented through advanced forensic verification of banking documentation</p>
+      </div>
+      <div class="achieve-card fade-in">
+        <span class="achieve-icon">📊</span>
+        <div class="achieve-amt">BDT 16.7M</div>
+        <p class="achieve-label">Overstated liabilities corrected, restoring reporting accuracy and stakeholder confidence</p>
+      </div>
+      <div class="achieve-card fade-in">
+        <span class="achieve-icon">🏗️</span>
+        <div class="achieve-amt">12,000+ Assets</div>
+        <p class="achieve-label">Fixed asset reconciliation led across 5 operational locations with a 12-member team at 98% accuracy</p>
+      </div>
+      <div class="achieve-card fade-in">
+        <span class="achieve-icon">📈</span>
+        <div class="achieve-amt">BDT 50M</div>
+        <p class="achieve-label">External financing unlocked by migrating a business from cash-basis to IFRS-compliant accrual accounting</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERTISE ─── -->
+<section>
+  <div class="container section">
+    <div class="section-tag fade-in">Core Expertise</div>
+    <div class="section-title fade-in">Skills & Specialisations</div>
+    <p class="section-sub fade-in">Deep domain knowledge across finance, audit, taxation, and compliance</p>
+    <div class="expertise-grid">
+      <div class="exp-item fade-in">
+        <div class="exp-num">01</div>
+        <div>
+          <div class="exp-title">IFRS & Financial Reporting</div>
+          <div class="exp-tags">
+            <span class="tag">IAS 1</span><span class="tag">IAS 2</span><span class="tag">IAS 7</span>
+            <span class="tag">IAS 8</span><span class="tag">IAS 12</span><span class="tag">IAS 16</span>
+            <span class="tag">IAS 37</span><span class="tag">IFRS 15</span><span class="tag">Consolidation</span>
+          </div>
+        </div>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="exp-num">02</div>
+        <div>
+          <div class="exp-title">Audit & Risk Management</div>
+          <div class="exp-tags">
+            <span class="tag">Statutory Audit</span><span class="tag">Internal Audit</span>
+            <span class="tag">ISA Compliance</span><span class="tag">Fraud Detection</span>
+          </div>
+        </div>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="exp-num">03</div>
+        <div>
+          <div class="exp-title">FP&A & Strategic Finance</div>
+          <div class="exp-tags">
+            <span class="tag">Budgeting</span><span class="tag">Forecasting</span>
+            <span class="tag">Financial Modelling</span><span class="tag">Working Capital</span>
+          </div>
+        </div>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="exp-num">04</div>
+        <div>
+          <div class="exp-title">Regulatory & Tax Compliance</div>
+          <div class="exp-tags">
+            <span class="tag">VAT</span><span class="tag">Income Tax</span><span class="tag">RJSC</span>
+            <span class="tag">BIDA</span><span class="tag">Companies Act 1994</span>
+          </div>
+        </div>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="exp-num">05</div>
+        <div>
+          <div class="exp-title">Technology & Analytics</div>
+          <div class="exp-tags">
+            <span class="tag">Advanced Excel</span><span class="tag">Power BI</span>
+            <span class="tag">Tally Prime</span><span class="tag">Odoo</span>
+            <span class="tag">QuickBooks Online</span><span class="tag">Xero</span>
+          </div>
+        </div>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="exp-num">06</div>
+        <div>
+          <div class="exp-title">Sector Coverage</div>
+          <div class="exp-tags">
+            <span class="tag">Power Utilities</span><span class="tag">Garments</span>
+            <span class="tag">NGO</span><span class="tag">Real Estate</span>
+            <span class="tag">Hospitality</span><span class="tag">Financial Services</span>
+            <span class="tag">Telecom</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services" class="services-bg">
+  <div class="container section">
+    <div class="section-tag fade-in">What I Offer</div>
+    <div class="section-title fade-in">Professional Services</div>
+    <p class="section-sub fade-in">Comprehensive financial and advisory services tailored for Bangladesh's corporate environment</p>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="svc-icon">📋</div>
+        <div class="svc-title">Financial Statement Preparation</div>
+        <p class="svc-desc">IFRS-compliant financial statements for manufacturing, pharma, NGO, real estate, hospitality, telecom, and services businesses.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="svc-icon">🔍</div>
+        <div class="svc-title">Audit & Assurance</div>
+        <p class="svc-desc">Statutory and internal audits with full ISA compliance, fraud detection, and corporate governance advisory.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="svc-icon">🧾</div>
+        <div class="svc-title">Tax & VAT Advisory</div>
+        <p class="svc-desc">Comprehensive income tax, VAT filing, regulatory compliance, and RJSC/BIDA filings across all sectors.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="svc-icon">📐</div>
+        <div class="svc-title">Financial Restatement</div>
+        <p class="svc-desc">IAS 8 retrospective restatements and prior-period corrections — executed with zero audit qualification on record.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="svc-icon">🏛️</div>
+        <div class="svc-title">Internal Controls</div>
+        <p class="svc-desc">Control framework design, risk assessment, process documentation, and operational transparency improvements.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="svc-icon">💡</div>
+        <div class="svc-title">Management Consultancy</div>
+        <p class="svc-desc">FP&A support, working capital strategy, financial modelling, fixed asset verification, and CFO-level advisory.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PORTFOLIO SECTORS ─── -->
+<section>
+  <div class="container section">
+    <div class="section-tag fade-in">Portfolio</div>
+    <div class="section-title fade-in">Sectors Served</div>
+    <p class="section-sub fade-in">Industry experience across 8+ major sectors in Bangladesh</p>
+    <div class="sectors-grid">
+      <div class="sector-pill fade-in"><span class="sector-icon">⚡</span><span class="sector-name">Power & Utilities</span></div>
+      <div class="sector-pill fade-in"><span class="sector-icon">👕</span><span class="sector-name">Garment Manufacturing</span></div>
+      <div class="sector-pill fade-in"><span class="sector-icon">🏥</span><span class="sector-name">Pharmaceuticals</span></div>
+      <div class="sector-pill fade-in"><span class="sector-icon">🤝</span><span class="sector-name">NGO & Development</span></div>
+      <div class="sector-pill fade-in"><span class="sector-icon">🏢</span><span class="sector-name">Real Estate</span></div>
+      <div class="sector-pill fade-in"><span class="sector-icon">🏨</span><span class="sector-name">Hospitality & Hotels</span></div>
+      <div class="sector-pill fade-in"><span class="sector-icon">📡</span><span class="sector-name">Telecommunications</span></div>
+      <div class="sector-pill fade-in"><span class="sector-icon">💰</span><span class="sector-name">Financial Services</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience">
+  <div class="container section">
+    <div class="section-tag fade-in">Career</div>
+    <div class="section-title fade-in">Work Experience</div>
+    <p class="section-sub fade-in">Progressive experience in chartered accountancy and corporate finance</p>
+    <div class="timeline">
+      <div class="tl-item fade-in">
+        <div class="tl-left">
+          <div class="tl-year">2022 – Present</div>
+          <div class="tl-type">Articleship</div>
+        </div>
+        <div>
+          <div class="tl-company">S.R. Bose & Co., Chartered Accountants</div>
+          <div class="tl-role">Senior Finance Associate · CA Articleship (ICAB)</div>
+          <p class="tl-desc">Led 50+ complex engagements spanning power utilities, garment manufacturing, NGOs, real estate, hospitality, technology, and financial services. Supported organisations with combined portfolios exceeding BDT 63B in assets and BDT 58B in annual turnover. Core work involves IFRS-compliant financial reporting, statutory audit, fraud detection, FP&A, internal controls, and regulatory compliance — working closely with CFOs, business leaders, and engagement partners.</p>
+          <div class="tl-tags">
+            <span class="tag">IFRS Reporting</span><span class="tag">Statutory Audit</span><span class="tag">Fraud Detection</span><span class="tag">VAT & Tax</span><span class="tag">FP&A</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-left">
+          <div class="tl-year">Previous</div>
+          <div class="tl-type">Corporate</div>
+        </div>
+        <div>
+          <div class="tl-company">Manager – Accounts & Finance</div>
+          <div class="tl-role">Finance Management Role</div>
+          <p class="tl-desc">Oversaw full-cycle financial reporting, budgeting, and accounts management in a corporate setting. Led financial operations and provided management with actionable insights for strategic decision-making.</p>
+          <div class="tl-tags">
+            <span class="tag">Financial Reporting</span><span class="tag">Budgeting</span><span class="tag">Team Leadership</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-left">
+          <div class="tl-year">Earlier</div>
+          <div class="tl-type">Exposure</div>
+        </div>
+        <div>
+          <div class="tl-company">Nestlé Bangladesh</div>
+          <div class="tl-role">DITF Trade Fair Engagement</div>
+          <p class="tl-desc">Contributed to Nestlé Bangladesh's Dhaka International Trade Fair participation, gaining hands-on exposure to multinational operations, consumer finance, and large-scale commercial management practices.</p>
+          <div class="tl-tags">
+            <span class="tag">Multinational Operations</span><span class="tag">Consumer Finance</span><span class="tag">Commercial Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── CERTIFICATES ─── -->
+<section id="certificates" class="certs-bg">
+  <div class="container section">
+    <div class="section-tag fade-in">Education & Credentials</div>
+    <div class="section-title fade-in">Certificates</div>
+    <p class="section-sub fade-in">Formal qualifications and professional certifications</p>
+    <div class="certs-grid">
+      <div class="cert-card fade-in">
+        <div class="cert-badge"><span>🎓 Active</span></div>
+        <div class="cert-title">Chartered Accountancy (CA)</div>
+        <div class="cert-org">Institute of Chartered Accountants of Bangladesh (ICAB)</div>
+        <div class="cert-year">CA-CC · CA-PL · Pursuing FCA</div>
+      </div>
+      <div class="cert-card fade-in">
+        <div class="cert-badge"><span>🎓 Completed</span></div>
+        <div class="cert-title">Bachelor of Business Administration (BBA)</div>
+        <div class="cert-org">Accounting & Finance</div>
+        <div class="cert-year">Undergraduate Degree</div>
+      </div>
+      <div class="cert-card fade-in">
+        <div class="cert-badge"><span>📜 Professional</span></div>
+        <div class="cert-title">Additional Professional Courses</div>
+        <div class="cert-org">Various Institutions</div>
+        <div class="cert-year">IFRS, VAT, Tax, Excel & more</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TOOLS ─── -->
+<section>
+  <div class="container section">
+    <div class="section-tag fade-in">Technology</div>
+    <div class="section-title fade-in">Tools & Software</div>
+    <p class="section-sub fade-in">Financial software and analytics tools I work with</p>
+    <div class="tools-grid">
+      <div class="tool-item fade-in"><div class="tool-icon">📊</div><div class="tool-name">Advanced Excel</div></div>
+      <div class="tool-item fade-in"><div class="tool-icon">📈</div><div class="tool-name">Power BI</div></div>
+      <div class="tool-item fade-in"><div class="tool-icon">🧮</div><div class="tool-name">Tally Prime</div></div>
+      <div class="tool-item fade-in"><div class="tool-icon">🔧</div><div class="tool-name">Odoo ERP</div></div>
+      <div class="tool-item fade-in"><div class="tool-icon">💼</div><div class="tool-name">QuickBooks</div></div>
+      <div class="tool-item fade-in"><div class="tool-icon">☁️</div><div class="tool-name">Xero</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section">
+  <div class="cta-tag"><span>Let's Connect</span></div>
+  <h2 class="cta-title">Ready to Work Together?</h2>
+  <p class="cta-sub">Whether you need audit support, IFRS-compliant financial statements, tax advisory, internal controls, or strategic finance guidance — I'm here to help.</p>
+  <div class="cta-contacts">
+    <a href="mailto:hossainrobin.ca@gmail.com" class="contact-btn primary">📧 &nbsp;hossainrobin.ca@gmail.com</a>
+    <a href="https://wa.me/8801400575079?text=Hello%20I%20want%20to%20contact%20you" target="_blank" class="contact-btn secondary">📱 &nbsp;+880 140-057-5079</a>
+    <a href="http://www.linkedin.com/in/robinhossain37189" target="_blank" class="contact-btn secondary">💼 &nbsp;LinkedIn Profile</a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-copy">© 2025 Robin Hossain &nbsp;·&nbsp; CA-CC &nbsp;·&nbsp; CA-PL &nbsp;·&nbsp; IFRS & IAS Expert &nbsp;·&nbsp; Future FCA</div>
+  <div class="footer-right">
+    <div class="footer-links">
+      <a href="http://www.linkedin.com/in/robinhossain37189" target="_blank">LinkedIn</a>
+      <a href="https://wa.me/8801400575079" target="_blank">WhatsApp</a>
+      <a href="mailto:hossainrobin.ca@gmail.com">Email</a>
+    </div>
+    <a href="#top" class="scroll-top" title="Back to top">↑</a>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    var m = document.getElementById('mobileMenu');
+    m.classList.toggle('open');
+  }
+
+  // Fade-in on scroll
+  var fadeEls = document.querySelectorAll('.fade-in');
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  fadeEls.forEach(function(el) { observer.observe(el); });
+
+  // Smooth active nav highlight
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', function() {
+    var scrollY = window.scrollY + 80;
+    sections.forEach(function(section) {
+      var top = section.offsetTop;
+      var height = section.offsetHeight;
+      var id = section.getAttribute('id');
+      if (scrollY >= top && scrollY < top + height) {
+        navLinks.forEach(function(link) {
+          link.style.color = '';
+          if (link.getAttribute('href') === '#' + id) {
+            link.style.color = '#c8a96e';
+          }
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
